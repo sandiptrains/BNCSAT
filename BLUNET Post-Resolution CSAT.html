@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLUNET MES - Post-Resolution CSAT Survey</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            color: #333;
+        }
+        
+        .document {
+            max-width: 750px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+            color: white;
+            padding: 35px 25px;
+            text-align: center;
+            border-bottom: 5px solid #0369a1;
+        }
+        
+        .logo-section {
+            margin-bottom: 15px;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .header p {
+            font-size: 13px;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+        
+        .milestone-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+        
+        /* Content Section */
+        .content {
+            padding: 35px;
+        }
+        
+        .intro-section {
+            background: linear-gradient(135deg, #e0f2fe 0%, #cffafe 100%);
+            padding: 20px;
+            border-left: 4px solid #0369a1;
+            border-radius: 6px;
+            margin-bottom: 30px;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+        
+        .intro-section strong {
+            color: #1e40af;
+        }
+        
+        /* Respondent Info */
+        .respondent-info {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .respondent-info .section-header {
+            margin: -20px -20px 15px -20px;
+            padding: 12px 20px;
+            border-radius: 6px 6px 0 0;
+        }
+        
+        .info-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+        
+        .info-field {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .info-field label {
+            font-weight: 600;
+            color: #1e40af;
+            margin-bottom: 6px;
+            font-size: 13px;
+        }
+        
+        .info-field input, .info-field select {
+            padding: 8px 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 12px;
+            background: white;
+        }
+        
+        /* Section Styling */
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-header {
+            background: linear-gradient(90deg, #1e40af 0%, #0369a1 100%);
+            color: white;
+            padding: 12px 16px;
+            margin-bottom: 18px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        
+        .section-number {
+            display: inline-block;
+            background: rgba(255,255,255,0.3);
+            padding: 4px 8px;
+            border-radius: 3px;
+            margin-right: 8px;
+            font-size: 12px;
+        }
+        
+        .question {
+            margin-bottom: 18px;
+            padding: 15px;
+            background: #f9fafb;
+            border-left: 3px solid #0369a1;
+            border-radius: 4px;
+        }
+        
+        .question-title {
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+        
+        /* Rating Scale - FIXED WITH RADIO INPUTS */
+        .rating-scale {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            margin: 12px 0 15px 0;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .scale-label {
+            font-size: 11px;
+            color: #666;
+            font-weight: 600;
+            min-width: 50px;
+        }
+        
+        .scale-options {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        
+        .scale-option-wrapper {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .scale-option-wrapper input[type="radio"] {
+            display: none;
+        }
+        
+        .scale-option-label {
+            width: 36px;
+            height: 36px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            font-size: 12px;
+        }
+        
+        .scale-option-wrapper input[type="radio"]:checked + .scale-option-label {
+            border-color: #0369a1;
+            background: #0369a1;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .scale-option-label:hover {
+            border-color: #0369a1;
+            background: #e0f2fe;
+            color: #0369a1;
+            transform: translateY(-2px);
+        }
+        
+        .scale-endpoints {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            font-size: 10px;
+            color: #999;
+            margin-top: -8px;
+            padding: 0 5px;
+        }
+        
+        /* Checkbox Grid */
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin: 12px 0;
+        }
+        
+        .checkbox-grid-2col {
+            grid-template-columns: 1fr 1fr;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: flex-start;
+            font-size: 12px;
+            padding: 8px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 4px;
+        }
+        
+        .checkbox-item input {
+            margin-right: 8px;
+            margin-top: 2px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+            accent-color: #0369a1;
+            flex-shrink: 0;
+        }
+        
+        /* Text Input */
+        .text-input {
+            width: 100%;
+            min-height: 60px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 12px;
+            resize: vertical;
+            background: white;
+            margin: 10px 0;
+        }
+        
+        /* Value Box */
+        .value-box {
+            background: linear-gradient(135deg, #e0f2fe 0%, #cffafe 100%);
+            border: 2px solid #0369a1;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 12px 0;
+            font-size: 12px;
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+            color: white;
+            padding: 28px;
+            text-align: center;
+            font-size: 12px;
+            line-height: 1.8;
+            border-top: 5px solid #0369a1;
+        }
+        
+        .footer p {
+            margin: 8px 0;
+        }
+        
+        .footer-highlight {
+            background: rgba(255,255,255,0.15);
+            padding: 12px;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+        
+        /* Action Buttons */
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
+            color: white;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(3, 105, 161, 0.35);
+        }
+        
+        .btn-clear {
+            background: #f3f4f6;
+            color: #666;
+            border: 1px solid #ddd;
+        }
+        
+        .btn-clear:hover {
+            background: #e5e7eb;
+        }
+        
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .document {
+                box-shadow: none;
+                max-width: 100%;
+                border-radius: 0;
+            }
+            
+            .button-group {
+                display: none;
+            }
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            .content {
+                padding: 20px;
+            }
+            
+            .header {
+                padding: 25px 15px;
+            }
+            
+            .info-row {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .checkbox-grid-2col {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 22px;
+            }
+            
+            .logo-section {
+                font-size: 20px;
+            }
+            
+            .scale-options {
+                gap: 4px;
+            }
+            
+            .scale-option-label {
+                width: 32px;
+                height: 32px;
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="document">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="logo-section">BLUNET</div>
+            <h1>Post-Resolution CSAT Survey</h1>
+            <p>Complaint Handling & Support Quality Assessment</p>
+            <span class="milestone-badge">⚡ After Every Issue Resolution</span>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="content">
+            <!-- INTRODUCTION -->
+            <div class="intro-section">
+                <p><strong>Thank you for using BLUNET Support!</strong> We've resolved your recent support ticket. Your feedback on our complaint handling and service quality is crucial in helping us improve our support experience. Please take 10 minutes to rate your experience and help us serve you better.</p>
+            </div>
+
+            <!-- RESPONDENT INFORMATION -->
+            <div class="respondent-info">
+                <div class="section-header">📋 Complaint & Contact Details</div>
+                <div class="info-row">
+                    <div class="info-field">
+                        <label>Your Name *</label>
+                        <input type="text" placeholder="Full name" required>
+                    </div>
+                    <div class="info-field">
+                        <label>Ticket/Complaint ID *</label>
+                        <input type="text" placeholder="e.g., TKT-2025-001234" required>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <div class="info-field">
+                        <label>Complaint Date</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="info-field">
+                        <label>Company Name</label>
+                        <input type="text" placeholder="">
+                    </div>
+                </div>
+                <div class="info-row">
+                    <div class="info-field">
+                        <label>Contact Number</label>
+                        <input type="text" placeholder="">
+                    </div>
+                    <div class="info-field">
+                        <label>Issue Resolution Date</label>
+                        <input type="date" required>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <div class="info-field">
+                        <label>Response Date</label>
+                        <input type="date">
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 1: RESPONSE TIME & COMMUNICATION -->
+            <div class="section">
+                <div class="section-header"><span class="section-number">1</span>Response Time & Communication Speed</div>
+                
+                <div class="question">
+                    <div class="question-title">How quickly did BLUNET respond to your complaint?</div>
+                    <div class="rating-scale">
+                        <span class="scale-label">Rating:</span>
+                        <div class="scale-options">
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q1_response_speed" value="1">
+                                <span class="scale-option-label">1</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q1_response_speed" value="2">
+                                <span class="scale-option-label">2</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q1_response_speed" value="3">
+                                <span class="scale-option-label">3</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q1_response_speed" value="4">
+                                <span class="scale-option-label">4</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q1_response_speed" value="5">
+                                <span class="scale-option-label">5</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="scale-endpoints">
+                        <span>Very Slow</span>
+                        <span>Very Fast</span>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-title">Time to first response was reasonable?</div>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-item">
+                            <input type="radio" name="response-time"> &lt; 4 hours (Excellent)
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="radio" name="response-time"> Same Day / 24 hours (Good)
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="radio" name="response-time"> Next day / 48 hours (Acceptable)
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="radio" name="response-time"> &gt; 2 days (Delayed)
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-title">How satisfied are you with communication frequency during resolution?</div>
+                    <div class="rating-scale">
+                        <span class="scale-label">Rating:</span>
+                        <div class="scale-options">
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q3_communication" value="1">
+                                <span class="scale-option-label">1</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q3_communication" value="2">
+                                <span class="scale-option-label">2</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q3_communication" value="3">
+                                <span class="scale-option-label">3</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q3_communication" value="4">
+                                <span class="scale-option-label">4</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q3_communication" value="5">
+                                <span class="scale-option-label">5</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="scale-endpoints">
+                        <span>Poor Communication</span>
+                        <span>Excellent Updates</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 2: FIRST TIME RESOLUTION (FTR) -->
+            <div class="section">
+                <div class="section-header"><span class="section-number">2</span>First Time Resolution (FTR) Quality</div>
+                
+                <div class="question">
+                    <div class="value-box">
+                        <div class="question-title">Was your issue completely resolved on the first attempt?</div>
+                        <div class="checkbox-grid" style="margin-top: 12px;">
+                            <label class="checkbox-item">
+                                <input type="radio" name="ftr"> Yes, completely resolved on first attempt
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="radio" name="ftr"> Mostly resolved, minor follow-up needed
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="radio" name="ftr"> Partial resolution, escalation required
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="radio" name="ftr"> Not resolved, multiple attempts needed
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-title">If not resolved in first attempt, why?</div>
+                    <textarea class="text-input" placeholder="Describe what wasn't addressed properly..."></textarea>
+                </div>
+
+                <div class="question">
+                    <div class="question-title">Did the support person correctly understand your issue?</div>
+                    <div class="rating-scale">
+                        <span class="scale-label">Rating:</span>
+                        <div class="scale-options">
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q5_understanding" value="1">
+                                <span class="scale-option-label">1</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q5_understanding" value="2">
+                                <span class="scale-option-label">2</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q5_understanding" value="3">
+                                <span class="scale-option-label">3</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q5_understanding" value="4">
+                                <span class="scale-option-label">4</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q5_understanding" value="5">
+                                <span class="scale-option-label">5</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="scale-endpoints">
+                        <span>No Understanding</span>
+                        <span>Perfect Understanding</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 3: SERVICE PERSON BEHAVIOUR & PROFESSIONALISM -->
+            <div class="section">
+                <div class="section-header"><span class="section-number">3</span>Service Person Behaviour & Professionalism</div>
+                
+                <div class="question">
+                    <div class="question-title">How would you rate the support person's professionalism?</div>
+                    <div class="rating-scale">
+                        <span class="scale-label">Rating:</span>
+                        <div class="scale-options">
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q6_professionalism" value="1">
+                                <span class="scale-option-label">1</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q6_professionalism" value="2">
+                                <span class="scale-option-label">2</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q6_professionalism" value="3">
+                                <span class="scale-option-label">3</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q6_professionalism" value="4">
+                                <span class="scale-option-label">4</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q6_professionalism" value="5">
+                                <span class="scale-option-label">5</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="scale-endpoints">
+                        <span>Unprofessional</span>
+                        <span>Highly Professional</span>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-title">How would you rate their courtesy and politeness?</div>
+                    <div class="rating-scale">
+                        <span class="scale-label">Rating:</span>
+                        <div class="scale-options">
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q7_courtesy" value="1">
+                                <span class="scale-option-label">1</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q7_courtesy" value="2">
+                                <span class="scale-option-label">2</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q7_courtesy" value="3">
+                                <span class="scale-option-label">3</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q7_courtesy" value="4">
+                                <span class="scale-option-label">4</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q7_courtesy" value="5">
+                                <span class="scale-option-label">5</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="scale-endpoints">
+                        <span>Rude/Disrespectful</span>
+                        <span>Courteous & Respectful</span>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-title">Did they listen to your concerns patiently?</div>
+                    <div class="rating-scale">
+                        <span class="scale-label">Rating:</span>
+                        <div class="scale-options">
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q8_patience" value="1">
+                                <span class="scale-option-label">1</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q8_patience" value="2">
+                                <span class="scale-option-label">2</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q8_patience" value="3">
+                                <span class="scale-option-label">3</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q8_patience" value="4">
+                                <span class="scale-option-label">4</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q8_patience" value="5">
+                                <span class="scale-option-label">5</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="scale-endpoints">
+                        <span>Dismissive</span>
+                        <span>Very Patient & Attentive</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 4: TECHNICAL KNOWLEDGE & COMPETENCE -->
+            <div class="section">
+                <div class="section-header"><span class="section-number">4</span>Technical Knowledge & Competence</div>
+                
+                <div class="question">
+                    <div class="value-box">
+                        <div class="question-title">How knowledgeable was the support person about BLUNET?</div>
+                        <div class="rating-scale" style="margin-top: 12px;">
+                            <span class="scale-label">Rating:</span>
+                            <div class="scale-options">
+                                <label class="scale-option-wrapper">
+                                    <input type="radio" name="q9_knowledge" value="1">
+                                    <span class="scale-option-label">1</span>
+                                </label>
+                                <label class="scale-option-wrapper">
+                                    <input type="radio" name="q9_knowledge" value="2">
+                                    <span class="scale-option-label">2</span>
+                                </label>
+                                <label class="scale-option-wrapper">
+                                    <input type="radio" name="q9_knowledge" value="3">
+                                    <span class="scale-option-label">3</span>
+                                </label>
+                                <label class="scale-option-wrapper">
+                                    <input type="radio" name="q9_knowledge" value="4">
+                                    <span class="scale-option-label">4</span>
+                                </label>
+                                <label class="scale-option-wrapper">
+                                    <input type="radio" name="q9_knowledge" value="5">
+                                    <span class="scale-option-label">5</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="scale-endpoints">
+                            <span>Not Knowledgeable</span>
+                            <span>Highly Knowledgeable</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-title">Did they provide clear, understandable explanations?</div>
+                    <div class="rating-scale">
+                        <span class="scale-label">Rating:</span>
+                        <div class="scale-options">
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q10_clarity" value="1">
+                                <span class="scale-option-label">1</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q10_clarity" value="2">
+                                <span class="scale-option-label">2</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q10_clarity" value="3">
+                                <span class="scale-option-label">3</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q10_clarity" value="4">
+                                <span class="scale-option-label">4</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q10_clarity" value="5">
+                                <span class="scale-option-label">5</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="scale-endpoints">
+                        <span>Very Confusing</span>
+                        <span>Crystal Clear</span>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-title">Were the suggested solutions practical and workable?</div>
+                    <div class="rating-scale">
+                        <span class="scale-label">Rating:</span>
+                        <div class="scale-options">
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q11_solutions" value="1">
+                                <span class="scale-option-label">1</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q11_solutions" value="2">
+                                <span class="scale-option-label">2</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q11_solutions" value="3">
+                                <span class="scale-option-label">3</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q11_solutions" value="4">
+                                <span class="scale-option-label">4</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q11_solutions" value="5">
+                                <span class="scale-option-label">5</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="scale-endpoints">
+                        <span>Impractical</span>
+                        <span>Very Practical</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 5: RESOLUTION QUALITY & RELIABILITY -->
+            <div class="section">
+                <div class="section-header"><span class="section-number">5</span>Resolution Quality & Long-term Reliability</div>
+                
+                <div class="question">
+                    <div class="question-title">How satisfied are you with the overall resolution quality?</div>
+                    <div class="rating-scale">
+                        <span class="scale-label">Rating:</span>
+                        <div class="scale-options">
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q12_quality" value="1">
+                                <span class="scale-option-label">1</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q12_quality" value="2">
+                                <span class="scale-option-label">2</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q12_quality" value="3">
+                                <span class="scale-option-label">3</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q12_quality" value="4">
+                                <span class="scale-option-label">4</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q12_quality" value="5">
+                                <span class="scale-option-label">5</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="scale-endpoints">
+                        <span>Very Dissatisfied</span>
+                        <span>Very Satisfied</span>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-title">Has the issue stayed resolved since the fix?</div>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-item">
+                            <input type="radio" name="reliability"> Yes, issue is completely resolved (no recurrence)
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="radio" name="reliability"> Mostly resolved (minor issues occasionally)
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="radio" name="reliability"> Issue has recurred
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="radio" name="reliability"> Issue persists as before
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-title">If issue recurred, did support help with follow-up?</div>
+                    <textarea class="text-input" placeholder="Describe any follow-up needed or support received..."></textarea>
+                </div>
+            </div>
+
+            <!-- SECTION 6: OVERALL SUPPORT EXPERIENCE -->
+            <div class="section">
+                <div class="section-header"><span class="section-number">6</span>Overall Support Experience</div>
+                
+                <div class="question">
+                    <div class="value-box">
+                        <div class="question-title">Overall rating of this support experience:</div>
+                        <div class="rating-scale" style="margin-top: 12px;">
+                            <span class="scale-label">Rating:</span>
+                            <div class="scale-options">
+                                <label class="scale-option-wrapper">
+                                    <input type="radio" name="q13_overall" value="1">
+                                    <span class="scale-option-label">1</span>
+                                </label>
+                                <label class="scale-option-wrapper">
+                                    <input type="radio" name="q13_overall" value="2">
+                                    <span class="scale-option-label">2</span>
+                                </label>
+                                <label class="scale-option-wrapper">
+                                    <input type="radio" name="q13_overall" value="3">
+                                    <span class="scale-option-label">3</span>
+                                </label>
+                                <label class="scale-option-wrapper">
+                                    <input type="radio" name="q13_overall" value="4">
+                                    <span class="scale-option-label">4</span>
+                                </label>
+                                <label class="scale-option-wrapper">
+                                    <input type="radio" name="q13_overall" value="5">
+                                    <span class="scale-option-label">5</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="scale-endpoints">
+                            <span>Very Poor</span>
+                            <span>Excellent</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-title">What went well in this support interaction?</div>
+                    <textarea class="text-input" placeholder="Describe what BLUNET did well..."></textarea>
+                </div>
+
+                <div class="question">
+                    <div class="question-title">What could be improved?</div>
+                    <textarea class="text-input" placeholder="Areas for improvement in support process or service..."></textarea>
+                </div>
+            </div>
+
+            <!-- SECTION 7: IMPACT & BUSINESS CONTINUITY -->
+            <div class="section">
+                <div class="section-header"><span class="section-number">7</span>Impact on Operations & Business Continuity</div>
+                
+                <div class="question">
+                    <div class="question-title">How quickly was your business impact resolved (downtime reduction)?</div>
+                    <div class="rating-scale">
+                        <span class="scale-label">Rating:</span>
+                        <div class="scale-options">
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q14_recovery" value="1">
+                                <span class="scale-option-label">1</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q14_recovery" value="2">
+                                <span class="scale-option-label">2</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q14_recovery" value="3">
+                                <span class="scale-option-label">3</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q14_recovery" value="4">
+                                <span class="scale-option-label">4</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q14_recovery" value="5">
+                                <span class="scale-option-label">5</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="scale-endpoints">
+                        <span>Very Slow Recovery</span>
+                        <span>Quick Recovery</span>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-title">Time to business impact resolution:</div>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-item">
+                            <input type="radio" name="downtime"> &lt; 2 hours (Critical Issue)
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="radio" name="downtime"> 2-4 hours (High Priority)
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="radio" name="downtime"> 4-8 hours (Medium Priority)
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="radio" name="downtime"> &gt; 8 hours (Low priority/Non-urgent)
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="radio" name="downtime"> Non-critical (no downtime)
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 8: PROCESS & FOLLOW-UP -->
+            <div class="section">
+                <div class="section-header"><span class="section-number">8</span>Process Quality & Follow-up</div>
+                
+                <div class="question">
+                    <div class="question-title">How clear and structured was the support process?</div>
+                    <div class="rating-scale">
+                        <span class="scale-label">Rating:</span>
+                        <div class="scale-options">
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q15_process" value="1">
+                                <span class="scale-option-label">1</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q15_process" value="2">
+                                <span class="scale-option-label">2</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q15_process" value="3">
+                                <span class="scale-option-label">3</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q15_process" value="4">
+                                <span class="scale-option-label">4</span>
+                            </label>
+                            <label class="scale-option-wrapper">
+                                <input type="radio" name="q15_process" value="5">
+                                <span class="scale-option-label">5</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="scale-endpoints">
+                        <span>Very Unclear</span>
+                        <span>Very Clear & Structured</span>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-title">Did BLUNET follow up after resolution to confirm everything is working?</div>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-item">
+                            <input type="radio" name="followup"> Yes, excellent follow-up
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="radio" name="followup"> Yes, basic follow-up done
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="radio" name="followup"> Minimal follow-up
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="radio" name="followup"> No follow-up after resolution
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 9: NPS & LOYALTY -->
+            <div class="section">
+                <div class="section-header"><span class="section-number">9</span>Net Promoter Score (NPS)</div>
+                
+                <div class="question">
+                    <div class="value-box">
+                        <div class="question-title">Based on this support experience, how likely are you to recommend BLUNET's support to colleagues?</div>
+                        <div class="rating-scale" style="margin-top: 12px;">
+                            <span class="scale-label">Rating:</span>
+                            <div class="scale-options">
+                                <label class="scale-option-wrapper">
+                                    <input type="radio" name="q16_nps" value="1">
+                                    <span class="scale-option-label">1</span>
+                                </label>
+                                <label class="scale-option-wrapper">
+                                    <input type="radio" name="q16_nps" value="2">
+                                    <span class="scale-option-label">2</span>
+                                </label>
+                                <label class="scale-option-wrapper">
+                                    <input type="radio" name="q16_nps" value="3">
+                                    <span class="scale-option-label">3</span>
+                                </label>
+                                <label class="scale-option-wrapper">
+                                    <input type="radio" name="q16_nps" value="4">
+                                    <span class="scale-option-label">4</span>
+                                </label>
+                                <label class="scale-option-wrapper">
+                                    <input type="radio" name="q16_nps" value="5">
+                                    <span class="scale-option-label">5</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="scale-endpoints">
+                            <span>Won't Recommend</span>
+                            <span>Will Definitely Recommend</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-title">If you wouldn't recommend, what needs to change?</div>
+                    <textarea class="text-input" placeholder="What would make BLUNET support worthy of recommendation..."></textarea>
+                </div>
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="button-group">
+                <button class="btn btn-submit" onclick="submitForm()">Submit Feedback</button>
+                <button class="btn btn-clear" onclick="resetForm()">Clear Form</button>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <p><strong>Thank you for your valuable feedback!</strong></p>
+            <div class="footer-highlight">
+                <p>Your feedback is crucial in helping us improve our support quality and response times. We take every suggestion seriously and use your input to train our support team and refine our processes.</p>
+            </div>
+            <p style="margin-top: 15px;">We will use your feedback to improve service quality and follow-up with you if needed.</p>
+            <p style="margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.2); font-size: 11px;">
+                BLUNET Ventures Private Limited | Support Quality Feedback<br>
+                For support: support@blunet.world<br>
+                Version 1.1 | Post-Resolution CSAT | December 2025
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function submitForm() {
+            const name = document.querySelector('input[placeholder="Full name"]');
+            const ticketId = document.querySelector('input[placeholder="e.g., TKT-2025-001234"]');
+            if (!name.value || !ticketId.value) {
+                alert('Please enter your name and ticket ID to submit the form.');
+                return;
+            }
+            alert('✓ Thank you! Your support feedback has been submitted successfully.\n\nWe appreciate your input and will use it to improve our support quality.');
+        }
+
+        function resetForm() {
+            if (confirm('Are you sure you want to clear all responses? This cannot be undone.')) {
+                document.querySelectorAll('input[type="text"], input[type="date"], textarea').forEach(field => {
+                    field.value = '';
+                });
+                document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(field => {
+                    field.checked = false;
+                });
+            }
+        }
+
+        console.log("BLUNET Post-Resolution CSAT Survey - Radio inputs fully functional");
+    </script>
+</body>
+</html>
